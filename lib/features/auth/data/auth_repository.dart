@@ -1,45 +1,46 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-
-import '../../../shared/models/profile_model.dart';
 import '../../../core/supabase/supabase_client.dart';
+import '../../../shared/models/profile_model.dart';
 
 class AuthRepository {
-  AuthRepository(this._client);
-
-  final SupabaseClient _client;
-
-  factory AuthRepository.fromSupabase() {
-    return AuthRepository(SupabaseClientFactory.client);
-  }
-
-  Stream<AuthState> get authStateChanges => _client.auth.onAuthStateChange;
-
-  Future<Session?> signIn({required String email, required String password}) async {
-    final response = await _client.auth.signInWithPassword(
+  // Login com email e senha
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    await supabase.auth.signInWithPassword(
       email: email,
       password: password,
     );
-    return response.session;
   }
 
-  Future<Session?> signUp({required String email, required String password, required String nome}) async {
-    final response = await _client.auth.signUp(
+  // Cadastro de novo usuário
+  Future<void> signUp({
+    required String nome,
+    required String email,
+    required String password,
+  }) async {
+    await supabase.auth.signUp(
       email: email,
       password: password,
-      data: {'nome': nome},
+      data: {'nome': nome}, // passado ao trigger para criar o profile
     );
-    return response.session;
   }
 
+  // Logout
   Future<void> signOut() async {
-    await _client.auth.signOut();
+    await supabase.auth.signOut();
   }
 
-  Future<ProfileModel?> fetchMyProfile(String userId) async {
-    final response = await _client.from('profiles').select().eq('id', userId).maybeSingle();
-    if (response == null) {
-      return null;
-    }
-    return ProfileModel.fromMap(response);
+  // Busca o profile do usuário logado (com a role)
+  Future<ProfileModel?> fetchProfile(String userId) async {
+    final data = await supabase
+        .from('profiles')
+        .select()
+        .eq('id', userId)
+        .maybeSingle();
+
+    if (data == null) return null;
+    return ProfileModel.fromMap(data);
   }
 }

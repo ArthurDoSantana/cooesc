@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static final ThemeData light = ThemeData(
-    useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF0F4C81),
-      brightness: Brightness.light,
-    ),
-    scaffoldBackgroundColor: const Color(0xFFF7F9FC),
-  );
+  static const Color primaryColor = Color(0xFF1565C0);
+
+  static ThemeData get light => ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: primaryColor,
+        brightness: Brightness.light,
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          filled: true,
+        ),
+      );
+
+  static ThemeData get dark => ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: primaryColor,
+        brightness: Brightness.dark,
+        inputDecorationTheme: const InputDecorationTheme(
+          border: OutlineInputBorder(),
+          filled: true,
+        ),
+      );
 }
