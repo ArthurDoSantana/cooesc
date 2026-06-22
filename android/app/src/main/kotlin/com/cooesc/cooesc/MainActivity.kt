@@ -1,4 +1,4 @@
-package com.example.cooesc
+package com.cooesc.cooesc
 
 import io.flutter.embedding.android.FlutterActivity
 
